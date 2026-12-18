@@ -1,20 +1,20 @@
 plugins {
     kotlin("multiplatform")
     id("org.jetbrains.compose")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 group = "com.alialbaali"
-version = "3.1.3"
+version = "3.1.4"
 
 repositories {
     google()
     mavenCentral()
-    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
 }
 
 kotlin {
     jvmToolchain(JavaVersion.VERSION_17.majorVersion.toInt())
-    js(IR) {
+    js {
         browser {
             testTask {
                 testLogging.showStandardStreams = true
@@ -29,8 +29,8 @@ kotlin {
     sourceSets {
         val jsMain by getting {
             dependencies {
-                implementation(compose.html.core)
-                implementation(compose.runtime)
+                implementation("org.jetbrains.compose.html:html-core:1.13.0")
+                implementation("org.jetbrains.compose.runtime:runtime:1.13.0")
             }
         }
     }
